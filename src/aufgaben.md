@@ -1,6 +1,6 @@
 # Aufgaben
 
-Die Webseiten sind schon fertig. Den Python-Code dazu schreibst du selbst.
+Die Webseiten für diese Aufgaben sind schon fertig. Den Python-Code dazu schreibst du selbst.
 Wenn du eine der Funktionen schon in den Aufgaben zur bedingten Ausführung geschrieben hast, kannst du sie wiederverwenden.
 
 ## 1. Hula-Hoop
@@ -28,8 +28,9 @@ from pyscript import web, when
 
 @when("click", "#check")
 def show_feedback(event) -> None:
-    turns = int(web.page["turns"].value)
-    web.page["feedback"].innerText = hoop_count(turns)
+    turns = web.page["turns"]
+    feedback = web.page["feedback"]
+    feedback.innerText = hoop_count(int(turns.value))
 
 
 def hoop_count(turns: int) -> str:
@@ -40,7 +41,48 @@ def hoop_count(turns: int) -> str:
 
 </details>
 
-## 2. Einmaleins
+## 2. Mietwagen mit Rabatt
+
+*Vergleiche, Verzweigungen*
+
+```html,demo
+<input id="days" type="number" placeholder="Anzahl Tage">
+<button id="calculate">Preis berechnen</button>
+<p id="answer"></p>
+```
+
+Ein Mietwagen kostet 40 € pro Tag. Ab 3 Tagen gibt es insgesamt 20 € Rabatt, ab 7 Tagen 50 €.
+
+<script type="mpy-editor">
+from pyscript import web, when
+</script>
+
+<details>
+<summary>Lösung</summary>
+
+```python
+from pyscript import web, when
+
+
+@when("click", "#calculate")
+def calculate(event) -> None:
+    days = web.page["days"]
+    cost = rental_car_cost(int(days.value))
+    answer = web.page["answer"]
+    answer.innerText = "Das kostet " + str(cost) + " €."
+
+
+def rental_car_cost(days: int) -> int:
+    if days >= 7:
+        return days * 40 - 50
+    if days >= 3:
+        return days * 40 - 20
+    return days * 40
+```
+
+</details>
+
+## 3. Einmaleins
 
 *Schleife, Akkumulator-Pattern*
 
@@ -55,7 +97,8 @@ Das Einmaleins der eingegebenen Zahl soll als Tabelle mit 10 Zeilen angezeigt we
 <details>
 <summary>Tipp</summary>
 
-Der HTML-Code der ersten Zeile ist `<tr><td>1 · 7</td><td>7</td></tr>`. Erzeuge die Zeilen wie im Kapitel [Schleifen auf Webseiten](schleifen.md).
+Der HTML-Code der ersten Zeile ist `<tr><td>1 · 7</td><td>7</td></tr>`.
+Beginne mit einem leeren String und hänge in jedem Schleifendurchlauf eine Zeile an. Weise das Ergebnis erst nach der Schleife `innerHTML` zu.
 
 </details>
 
@@ -72,8 +115,9 @@ from pyscript import web, when
 
 @when("click", "#show-table")
 def show_table(event) -> None:
-    factor = int(web.page["factor"].value)
-    web.page["times-table"].innerHTML = render_rows(factor)
+    factor = web.page["factor"]
+    times_table = web.page["times-table"]
+    times_table.innerHTML = render_rows(int(factor.value))
 
 
 def render_rows(factor: int) -> str:
@@ -91,9 +135,9 @@ def render_row(i: int, factor: int) -> str:
 
 </details>
 
-## 3. Kinokarten
+## 4. Kinokarten
 
-*Verzweigungen, Konstanten, Plausibilitätsprüfung*
+*Verzweigungen, Plausibilitätsprüfung*
 
 ```html,demo
 <input id="tickets" type="number" placeholder="Anzahl Karten">
@@ -102,8 +146,14 @@ def render_row(i: int, factor: int) -> str:
 ```
 
 Eine Karte kostet 9 €. Es können höchstens 10 Karten gekauft werden.
-Zeige den Gesamtpreis an. Wenn die Eingabe leer, zu klein oder zu groß ist, soll stattdessen eine passende Meldung angezeigt werden.
-Lege für den Preis und die Höchstzahl Konstanten an.
+Zeige den Gesamtpreis an. Wenn die Eingabe leer, zu klein oder zu groß ist, soll stattdessen eine passende Meldung angezeigt werden. Eine solche Prüfung nennt man *Plausibilitätsprüfung*.
+
+<details>
+<summary>Tipp</summary>
+
+Prüfe zuerst, ob die Eingabe ein leerer String ist. Erst danach kannst du sie mit `int` umwandeln.
+
+</details>
 
 <script type="mpy-editor">
 from pyscript import web, when
@@ -115,14 +165,12 @@ from pyscript import web, when
 ```python
 from pyscript import web, when
 
-TICKET_PRICE = 9
-MAX_TICKETS = 10
-
 
 @when("click", "#buy")
 def buy(event) -> None:
-    text = web.page["tickets"].value
-    web.page["message"].innerText = get_message(text)
+    tickets = web.page["tickets"]
+    message = web.page["message"]
+    message.innerText = get_message(tickets.value)
 
 
 def get_message(text: str) -> str:
@@ -131,14 +179,14 @@ def get_message(text: str) -> str:
     tickets = int(text)
     if tickets < 1:
         return "Du musst mindestens 1 Karte kaufen."
-    if tickets > MAX_TICKETS:
-        return "Du kannst höchstens " + str(MAX_TICKETS) + " Karten kaufen."
-    return "Das kostet " + str(tickets * TICKET_PRICE) + " €."
+    if tickets > 10:
+        return "Du kannst höchstens 10 Karten kaufen."
+    return "Das kostet " + str(tickets * 9) + " €."
 ```
 
 </details>
 
-## 4. Notenrechner
+## 5. Notenrechner
 
 *Mehrere Eingaben, Rechnung, Verzweigungen*
 
@@ -173,10 +221,11 @@ from pyscript import web, when
 
 @when("click", "#grade-button")
 def show_grade(event) -> None:
-    s1 = int(web.page["s1"].value)
-    s2 = int(web.page["s2"].value)
-    s3 = int(web.page["s3"].value)
-    web.page["grade"].innerText = "Deine Note: " + get_grade(s1, s2, s3)
+    s1 = web.page["s1"]
+    s2 = web.page["s2"]
+    s3 = web.page["s3"]
+    grade = web.page["grade"]
+    grade.innerText = "Deine Note: " + get_grade(int(s1.value), int(s2.value), int(s3.value))
 
 
 def get_grade(s1: int, s2: int, s3: int) -> str:
@@ -194,7 +243,7 @@ def get_grade(s1: int, s2: int, s3: int) -> str:
 
 </details>
 
-## 5. Taschenrechner
+## 6. Taschenrechner
 
 *Auswahlliste, Rechnungen, Verzweigungen*
 
@@ -227,10 +276,11 @@ from pyscript import web, when
 
 @when("click", "#compute")
 def compute(event) -> None:
-    a = int(web.page["a"].value)
-    b = int(web.page["b"].value)
-    operator = web.page["operator"].value
-    web.page["result"].innerText = get_result(operator, a, b)
+    a = web.page["a"]
+    b = web.page["b"]
+    operator = web.page["operator"]
+    result = web.page["result"]
+    result.innerText = get_result(operator.value, int(a.value), int(b.value))
 
 
 def get_result(operator: str, a: int, b: int) -> str:
@@ -251,7 +301,7 @@ def basic_op(operator: str, a: int, b: int) -> float:
 
 </details>
 
-## 6. Schere, Stein, Papier
+## 7. Schere, Stein, Papier
 
 *Vergleiche mit Strings, Verzweigungen*
 
@@ -285,9 +335,10 @@ from pyscript import web, when
 
 @when("click", "#play")
 def play(event) -> None:
-    p1 = web.page["p1"].value
-    p2 = web.page["p2"].value
-    web.page["winner"].innerText = rps(p1, p2)
+    p1 = web.page["p1"]
+    p2 = web.page["p2"]
+    winner = web.page["winner"]
+    winner.innerText = rps(p1.value, p2.value)
 
 
 def rps(p1: str, p2: str) -> str:
@@ -308,6 +359,57 @@ def beats(p1: str, p2: str) -> bool:
 
 </details>
 
-## 7. Eigene Seite
+## 8. Einkaufsliste
+
+*Liste, Schleife, Akkumulator-Pattern*
+
+```html,demo
+<input id="product" placeholder="Produkt">
+<button id="add-product">Hinzufügen</button>
+<ul id="shopping-list"></ul>
+```
+
+Bei jedem Klick soll das eingegebene Produkt zur Einkaufsliste hinzugefügt werden. Wenn das Eingabefeld leer ist, soll nichts hinzugefügt werden.
+
+<script type="mpy-editor">
+from pyscript import web, when
+</script>
+
+<details>
+<summary>Tipp</summary>
+
+Lege die Liste wie im Kapitel [Werte zwischen Klicks speichern](listen.md) außerhalb der Funktion an.
+Jedes Produkt steht in einem `<li>`-Element, z. B. `<li>Brot</li>`. Erzeuge nach jedem Klick den HTML-Code für alle Produkte neu.
+
+</details>
+
+<details>
+<summary>Lösung</summary>
+
+```python
+from pyscript import web, when
+
+products = []
+
+
+@when("click", "#add-product")
+def add_product(event) -> None:
+    product = web.page["product"]
+    if product.value != "":
+        products.append(product.value)
+    shopping_list = web.page["shopping-list"]
+    shopping_list.innerHTML = render_products(products)
+
+
+def render_products(products: list[str]) -> str:
+    items = ""
+    for product in products:
+        items = items + "<li>" + product + "</li>"
+    return items
+```
+
+</details>
+
+## 9. Eigene Seite
 
 Suche dir eine Funktion aus, die du im Python-Unterricht geschrieben hast. Erstelle dafür eine [eigene Seite](eigene-seite.md) und prüfe auch, ob die Eingaben sinnvoll sind.

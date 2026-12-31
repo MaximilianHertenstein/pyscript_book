@@ -21,24 +21,27 @@ from pyscript import web, when
 
 @when("click", "#hello")
 def say_hello(event) -> None:
-    web.page["greeting"].innerText = "Hallo Welt!"
+    greeting = web.page["greeting"]
+    greeting.innerText = "Hallo Welt!"
 </script>
 
 - In der ersten Zeile *importieren* wir `web` und `when`. Hinter `from` steht der Name der Bibliothek und hinter `import` steht, was wir daraus verwenden wollen.
 - Die Zeile mit `@when` steht direkt über einer Funktion. Sie legt fest, dass die Funktion bei einem Klick (`"click"`) auf das Element mit der ID `hello` aufgerufen wird. Vor der ID steht wie bei ID-Selektoren in CSS ein `#`.
 - Beim Aufruf wird der Funktion ein Argument mit Informationen über den Klick übergeben. Deshalb braucht sie den Parameter `event`, auch wenn wir ihn hier nicht verwenden.
-- Mit `web.page["greeting"]` erhalten wir das Element mit der ID `greeting`. Hier steht kein `#` vor der ID.
-- `innerText` ist der Text, der in diesem Element steht. Wir weisen ihm wie einer Variablen einen neuen Wert zu.
+- Mit `web.page["greeting"]` erhalten wir das Element mit der ID `greeting`. Hier steht kein `#` vor der ID. Wir speichern das Element in der Variablen `greeting`.
+- `innerText` ist der Text, der in diesem Element steht. In der letzten Zeile weisen wir ihm einen neuen Wert zu.
 
-Die Funktion `say_hello` rufen wir nicht selbst auf. Das übernimmt der Browser bei jedem Klick.
+Die Funktion `say_hello` wird bei jedem Klick vom Browser aufgerufen.
+
+![Ein Klick auf den Button hello ruft über @when die Funktion say_hello auf. Diese ändert mit innerText den Text im Absatz greeting.](diagramme/klick.svg)
 
 ## Text und HTML-Code anzeigen
 
 Wenn die Ausgabe HTML-Code enthält, müssen wir `innerHTML` verwenden. Mit `innerText` werden die Tags als Text angezeigt.
 
 ```python
-web.page["greeting"].innerText = "<b>Hallo</b>"
-web.page["greeting"].innerHTML = "<b>Hallo</b>"
+greeting.innerText = "<b>Hallo</b>"
+greeting.innerHTML = "<b>Hallo</b>"
 ```
 
 Nach der ersten Zeile steht `<b>Hallo</b>` auf der Seite, nach der zweiten Zeile ein fett gedrucktes **Hallo**.
@@ -56,7 +59,8 @@ from pyscript import web, when
 
 @when("click", "#hello")
 def say_hello(event) -> None:
-    web.page["greeting"].innerHTML = "Hallo <b>Ada</b>!"
+    greeting = web.page["greeting"]
+    greeting.innerHTML = "Hallo <b>Ada</b>!"
 ```
 
 </details>
@@ -77,7 +81,8 @@ from pyscript import web, when
 
 @when("click", "#morning")
 def say_good_morning(event) -> None:
-    web.page["daytime"].innerText = "Guten Morgen!"
+    daytime = web.page["daytime"]
+    daytime.innerText = "Guten Morgen!"
 </script>
 
 <details>
@@ -89,12 +94,14 @@ from pyscript import web, when
 
 @when("click", "#morning")
 def say_good_morning(event) -> None:
-    web.page["daytime"].innerText = "Guten Morgen!"
+    daytime = web.page["daytime"]
+    daytime.innerText = "Guten Morgen!"
 
 
 @when("click", "#evening")
 def say_good_night(event) -> None:
-    web.page["daytime"].innerText = "Gute Nacht!"
+    daytime = web.page["daytime"]
+    daytime.innerText = "Gute Nacht!"
 ```
 
 </details>

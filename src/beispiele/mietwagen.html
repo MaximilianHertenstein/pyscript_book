@@ -17,15 +17,8 @@ from pyscript import web, when
 
 @when("click", "#calculate")
 def calculate(event) -> None:
-    days = int(web.page["days"].value)
-    cost = rental_car_cost(days)
-    web.page["answer"].innerText = "Das kostet " + str(cost) + " €."
-
-
-def rental_car_cost(days: int) -> int:
-    if days >= 7:
-        return days * 40 - 50
-    if days >= 3:
-        return days * 40 - 20
-    return days * 40
+    days = web.page["days"]
+    cost = int(days.value) * 40
+    answer = web.page["answer"]
+    answer.innerText = "Das kostet " + str(cost) + " €."
 </script>

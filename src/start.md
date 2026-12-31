@@ -12,6 +12,8 @@ Browser können normalerweise nur Programme ausführen, die in JavaScript geschr
 Wenn wir eine Webseite aufrufen, schickt der Server das HTML-Dokument an den Browser. Darin steht auch unser Python-Code.
 Der Browser führt den Code dann auf dem Gerät des Benutzers aus. Das nennt man *lokale* oder *clientseitige* Ausführung. Eine Sprache, die so verwendet wird, heißt *clientseitige Skriptsprache*.
 
+![Der Browser schickt eine Anfrage an den Server und erhält das HTML-Dokument mit dem Python-Code. Danach laufen Klick und Ausgabe nur zwischen Webseite und Python-Code im Browser auf dem Gerät des Benutzers ab.](diagramme/lokale_ausfuehrung.svg)
+
 Das hat folgende Auswirkungen:
 
 - Die Seite kann sofort reagieren, weil keine Anfrage an den Server geschickt werden muss.
@@ -35,25 +37,13 @@ print("Hallo " + name + "!")
 ## Was du schon kannst
 
 Variablen, Rechnungen, Vergleiche, `if` und Schleifen funktionieren mit PyScript so, wie du es aus Python kennst.
-Schreibe zuerst auf, was der folgende Code ausgibt. Führe ihn dann aus und überprüfe deine Vermutung.
-
-<script type="mpy-editor">
-def rental_car_cost(days: int) -> int:
-    if days >= 3:
-        return days * 40 - 20
-    return days * 40
-
-for days in range(1, 5):
-    print(rental_car_cost(days))
-</script>
+Das brauchst du für die [Aufgaben](aufgaben.md).
 
 Wenn du unsicher bist, kannst du im Python-Buch nachlesen:
 
 - [Booleans](https://maximilianhertenstein.github.io/python_book/booleans/booleans.html)
 - [Bedingte Ausführung](https://maximilianhertenstein.github.io/python_book/bedingte_ausführung/bedingte_ausführung.html)
 - [For-Schleifen](https://maximilianhertenstein.github.io/python_book/for_schleifen/for_schleifen.html)
-
-In den nächsten Kapiteln lernst du, wie du solchen Code mit einer Webseite verbindest.
 
 ## Teste dich
 
