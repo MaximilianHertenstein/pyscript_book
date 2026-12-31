@@ -1,0 +1,8 @@
+[book]
+title = "Dynamische Webseiten mit PyScript"
+authors = ["MaximilianHertenstein"]
+language = "de"
+
+[output.html]
+additional-css = ["buch.css"]
+additional-js = ["buch.js"]

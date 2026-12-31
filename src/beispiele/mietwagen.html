@@ -1,0 +1,31 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Mietwagen</title>
+<link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/npm/@knadh/oat@1.1.1/oat.min.css">
+<script type="module" src="https://cdn.jsdelivr.net/npm/@pyscript/core@0.7.31/dist/core.js"></script>
+
+<body class="container">
+  <h1>Mietwagen</h1>
+  <input id="days" type="number" placeholder="Anzahl Tage">
+  <button id="calculate">Preis berechnen</button>
+  <p id="answer"></p>
+</body>
+
+<script type="mpy">
+from pyscript import web, when
+
+
+@when("click", "#calculate")
+def calculate(event) -> None:
+    days = int(web.page["days"].value)
+    cost = rental_car_cost(days)
+    web.page["answer"].innerText = "Das kostet " + str(cost) + " €."
+
+
+def rental_car_cost(days: int) -> int:
+    if days >= 7:
+        return days * 40 - 50
+    if days >= 3:
+        return days * 40 - 20
+    return days * 40
+</script>

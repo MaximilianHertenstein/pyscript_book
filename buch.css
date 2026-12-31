@@ -1,0 +1,64 @@
+/* Editor auch in dunklen Designs hell und lesbar */
+.mpy-editor-box {
+  color-scheme: light;
+  background: white;
+  color: black;
+  border: 1px solid #cccccc;
+  border-radius: 4px;
+  padding: 0 0.5rem 0.5rem;
+  margin: 1rem 0;
+}
+
+.mpy-editor-output {
+  font-family: monospace;
+  padding-top: 0.5rem;
+  overflow-wrap: anywhere;
+}
+
+/* Startknopf immer zeigen, nicht nur beim Überfahren mit der Maus */
+.mpy-editor-run-button {
+  opacity: 1 !important;
+}
+
+/* Kasten um die Beispielseiten */
+div.demo {
+  border: 2px dashed var(--links);
+  border-radius: 4px;
+  padding: 1rem;
+  margin: 1rem 0;
+}
+
+div.demo::before {
+  content: "Webseite";
+  display: block;
+  font-size: 0.8em;
+  color: var(--links);
+  margin-bottom: 0.5rem;
+}
+
+div.demo input,
+div.demo select,
+div.demo button {
+  font-size: 1em;
+  padding: 0.3rem 0.6rem;
+}
+
+div.demo p {
+  min-height: 1.5em;
+  margin-bottom: 0;
+}
+
+/* Meldung für Fehler, die erst beim Klicken auftreten */
+.error-box {
+  position: fixed;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 90vw;
+  padding: 0.8rem 1.2rem;
+  border-radius: 4px;
+  background: #b00020;
+  color: white;
+  font-family: monospace;
+  z-index: 1000;
+}
