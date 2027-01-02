@@ -1,6 +1,55 @@
 # Auf Klicks reagieren
 
-## Eine Webseite ohne Python-Code
+## Elemente holen
+
+Mit PyScript können wir auf die Elemente einer Webseite zugreifen. Die folgende Webseite besteht aus einem Absatz und einem Eingabefeld.
+
+```html,demo
+<p id="message">Hallo <b>Welt</b>!</p>
+<input id="username" value="Ada">
+```
+
+<script type="mpy-editor">
+from pyscript import web
+
+print(web.page["message"])
+</script>
+
+- In der ersten Zeile *importieren* wir `web`. Hinter `from` steht der Name der Bibliothek und hinter `import` steht, was wir daraus verwenden wollen.
+- Mit `web.page["message"]` erhalten wir das Element mit der ID `message`.
+- In der Ausgabe steht `p object`, weil das Element ein Absatz (`<p>`) ist. Die Zahl dahinter ist für uns nicht wichtig. Den Text sehen wir so noch nicht.
+
+## Inhalt lesen
+
+Wir speichern die Elemente in Variablen. Danach können wir auf ihren Inhalt zugreifen.
+
+<script type="mpy-editor">
+from pyscript import web
+
+message = web.page["message"]
+print(message.innerText)
+print(message.innerHTML)
+
+username = web.page["username"]
+print(username.value)
+</script>
+
+- `innerText` ist der Text, der in einem Element steht.
+- `innerHTML` ist der HTML-Code, der in einem Element steht. Hier sind auch die Tags enthalten.
+- `value` ist der Text, der in einem Eingabefeld steht. Ändere den Namen auf der Webseite oben und führe den Code noch einmal aus.
+
+## Inhalt ändern
+
+Wir können `innerText` auch einen neuen Wert zuweisen. Dadurch ändert sich der Text auf der Webseite oben.
+
+<script type="mpy-editor">
+from pyscript import web
+
+message = web.page["message"]
+message.innerText = "Hallo Ada!"
+</script>
+
+## Funktionen bei einem Klick aufrufen
 
 Die folgende Webseite besteht aus einem Button und einem leeren Absatz.
 
@@ -11,9 +60,7 @@ Die folgende Webseite besteht aus einem Button und einem leeren Absatz.
 
 Wenn du auf den Button klickst, passiert nichts. Es ist noch nicht festgelegt, was bei einem Klick ausgeführt werden soll.
 
-## Funktionen bei einem Klick aufrufen
-
-Mit dem folgenden Code wird bei einem Klick eine Begrüßung angezeigt. Führe ihn aus und klicke danach noch einmal auf den Button `Sag Hallo`.
+Der Text soll erst bei einem Klick geändert werden. Dafür schreiben wir die beiden Zeilen in eine Funktion. Führe den Code aus und klicke danach noch einmal auf den Button `Sag Hallo`.
 
 <script type="mpy-editor">
 from pyscript import web, when
@@ -25,11 +72,9 @@ def say_hello(event) -> None:
     greeting.innerText = "Hallo Welt!"
 </script>
 
-- In der ersten Zeile *importieren* wir `web` und `when`. Hinter `from` steht der Name der Bibliothek und hinter `import` steht, was wir daraus verwenden wollen.
-- Die Zeile mit `@when` steht direkt über einer Funktion. Sie legt fest, dass die Funktion bei einem Klick (`"click"`) auf das Element mit der ID `hello` aufgerufen wird. Vor der ID steht wie bei ID-Selektoren in CSS ein `#`.
+- Zusätzlich zu `web` importieren wir `when`.
+- Die Zeile mit `@when` steht direkt über einer Funktion. Sie legt fest, dass die Funktion bei einem Klick (`"click"`) auf das Element mit der ID `hello` aufgerufen wird. Vor der ID steht wie bei ID-Selektoren in CSS ein `#`. Bei `web.page` steht kein `#` vor der ID.
 - Beim Aufruf wird der Funktion ein Argument mit Informationen über den Klick übergeben. Deshalb braucht sie den Parameter `event`, auch wenn wir ihn hier nicht verwenden.
-- Mit `web.page["greeting"]` erhalten wir das Element mit der ID `greeting`. Hier steht kein `#` vor der ID. Wir speichern das Element in der Variablen `greeting`.
-- `innerText` ist der Text, der in diesem Element steht. In der letzten Zeile weisen wir ihm einen neuen Wert zu.
 
 Die Funktion `say_hello` wird bei jedem Klick vom Browser aufgerufen.
 
@@ -37,7 +82,7 @@ Die Funktion `say_hello` wird bei jedem Klick vom Browser aufgerufen.
 
 ## Text und HTML-Code anzeigen
 
-Wenn die Ausgabe HTML-Code enthält, müssen wir `innerHTML` verwenden. Mit `innerText` werden die Tags als Text angezeigt.
+Wenn der neue Text HTML-Code enthält, müssen wir ihn `innerHTML` zuweisen. Mit `innerText` werden die Tags als Text angezeigt.
 
 ```python
 greeting.innerText = "<b>Hallo</b>"
@@ -48,7 +93,7 @@ Nach der ersten Zeile steht `<b>Hallo</b>` auf der Seite, nach der zweiten Zeile
 
 ## Aufgabe 1
 
-Ändere den Code oben so, dass du mit deinem Namen begrüßt wirst. Der Name soll fett angezeigt werden.
+Ändere die Funktion `say_hello` oben so, dass du mit deinem Namen begrüßt wirst. Der Name soll fett angezeigt werden.
 
 <details>
 <summary>Lösung</summary>

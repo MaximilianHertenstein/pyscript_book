@@ -39,13 +39,20 @@ await testBook(async ({ open, inPage, until }) => {
   await run(0);
   await until(/^Hallo Ada!\s*$/, output, 0);
 
-  await openPage('klicks.html', 2);
-  await check({}, 'hello', 'greeting', /^$/);
+  await openPage('klicks.html', 5);
   await run(0);
+  await until(/^<p object at \w+>\s*$/, output, 0);
+  await inPage(() => { document.getElementById('username').value = 'Ida'; });
+  await run(1);
+  await until(/^Hallo Welt!\nHallo <b>Welt<\/b>!\nIda\s*$/, output, 1);
+  await run(2);
+  await until(/^Hallo Ada!$/, (id) => document.getElementById(id).innerText, 'message');
+  await check({}, 'hello', 'greeting', /^$/);
+  await run(3);
   await check({}, 'hello', 'greeting', /^Hallo Welt!$/);
-  await run(0, await solution('Aufgabe 1'));
+  await run(3, await solution('Aufgabe 1'));
   await check({}, 'hello', 'greeting', /^Hallo Ada!$/);
-  await run(1, await solution('Aufgabe 2'));
+  await run(4, await solution('Aufgabe 2'));
   await check({}, 'morning', 'daytime', /^Guten Morgen!$/);
   await check({}, 'evening', 'daytime', /^Gute Nacht!$/);
 
